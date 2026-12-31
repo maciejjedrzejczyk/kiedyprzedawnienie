@@ -1,4 +1,4 @@
-# Kalkulator Przedawnienia Zobowiązań Podatkowych / Tax Liability Statute of Limitations Calculator
+# Kalkulator Przedawnienia Zobowiązań Podatkowych | Tax Liability Statute of Limitations Calculator
 
 [🇵🇱 Polski](#polski) | [🇬🇧 English](#english)
 
