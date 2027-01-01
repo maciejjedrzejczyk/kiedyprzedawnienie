@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Unit tests (node --test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run unit tests
+        run: npm test
+
+  docker:
+    name: Build & smoke-test Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t tax-calculator:${{ github.sha }} .
+
+      - name: Smoke-test the container
+        run: |
+          docker run -d --rm -p 8080:80 --name tax-calculator tax-calculator:${{ github.sha }}
+          # Wait for nginx to be ready (retry for up to ~10s).
+          ready=false
+          for _ in $(seq 1 10); do
+            if curl --fail --silent http://localhost:8080/ > /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != "true" ]; then
+            echo "::error::Container failed to respond on :8080"
+            docker logs tax-calculator || true
+            docker stop tax-calculator || true
+            exit 1
+          fi
+          echo "Container responded on :8080"
+          docker stop tax-calculator

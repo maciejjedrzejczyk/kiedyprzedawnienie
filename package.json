@@ -1,0 +1,10 @@
+{
+	"name": "kiedyprzedawnienie",
+	"version": "1.0.0",
+	"description": "Kalkulator przedawnienia zobowiązań podatkowych / Polish tax obligation limitation calculator",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "node --test"
+	}
+}

@@ -1,0 +1,23 @@
+# Context hygiene: keep the build context small and the cache useful.
+# Only files the image actually serves belong in the context; tooling,
+# tests and docs are excluded. NOTE: nginx.conf MUST stay in the context
+# because the Dockerfile COPYs it — do not add it here.
+
+.git
+.gitignore
+.github
+
+node_modules
+npm-debug.log*
+
+test
+coverage
+
+Dockerfile
+docker-compose.yaml
+.dockerignore
+
+readme.md
+LICENSE
+package.json
+package-lock.json
